@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Telugu — HiTLERYT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+  <script src="./js/data.js" defer></script>
+  <script src="./js/app.js" defer></script>
+</head>
+<body>
+  <div class="mobile-backdrop" id="mobileBackdrop"></div>
+
+  <!-- ================= LEFT EXPANDABLE GLASS SIDEBAR ================= -->
+  <aside class="sidebar" id="sidebar" aria-label="Catalog navigation">
+    <div class="side-top">
+      <button class="side-toggle-btn" id="sidebarToggleBtn" aria-label="Toggle sidebar" title="Menu">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="side-scroll">
+      <nav class="side-nav" aria-label="Primary">
+        <button class="side-link" data-nav="all">
+          <svg fill="currentColor" viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>
+          <span class="side-label">Home</span>
+        </button>
+        <button class="side-link" data-nav="latest">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span class="side-label">Latest</span>
+        </button>
+        <button class="side-link" data-nav="movie">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"/></svg>
+          <span class="side-label">Movies</span>
+        </button>
+        <button class="side-link" data-nav="series">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          <span class="side-label">Series</span>
+        </button>
+      </nav>
+
+      <!-- Collapsible Sections: INDUSTRY (8), LANGUAGES (25), GENRES (23) -->
+      <div class="side-browse" id="sideBrowse"></div>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN SHELL ================= -->
+  <div class="main-wrap">
+    <header class="topbar" role="banner">
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+
+      <a href="#home" class="brand" id="brandHomeLink" aria-label="HiTLERYT home">
+        <span class="brand-mark">
+          <svg viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
+        </span>
+        <span class="brand-wordmark">HiTLER<span>YT</span></span>
+      </a>
+
+      <form class="search-form" id="searchForm" role="search">
+        <svg class="search-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+        <input
+          id="searchInput"
+          class="search-input"
+          type="search"
+          placeholder="Title, year, IMDb, TMDB, genre, lang…"
+          autocomplete="off"
+        />
+        <button type="button" class="search-clear" id="searchClearBtn" aria-label="Clear search">✕</button>
+        <kbd class="search-kbd">/</kbd>
+      </form>
+
+      <a class="tg-btn" href="https://t.me/+q6fKQFNsm1llMzM1" target="_blank" rel="noopener noreferrer" aria-label="Join us on Telegram" title="Join us on Telegram">
+        <svg width="19" height="19" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M21.94 4.66c.29-1.2-.43-1.67-1.22-1.37L3.1 10.09c-1.2.48-1.19 1.15-.22 1.45l4.52 1.41 10.46-6.6c.49-.3.94-.14.57.19L10.02 14.1l-.33 4.67c.48 0 .69-.22.96-.48l2.3-2.24 4.78 3.53c.88.49 1.51.24 1.73-.81L21.94 4.66z"/>
+        </svg>
+      </a>
+    </header>
+
+    <!-- CATALOG VIEW -->
+    <main class="page-body" id="catalogView">
+      <div class="filters no-scrollbar" id="filterBar" role="toolbar" aria-label="Catalog filters"></div>
+
+      <p class="catalog-note">We’re adding more titles slowly — check back for new arrivals.</p>
+
+      <div class="row-head">
+        <h1 class="row-title" id="sectionHeading">Telugu</h1>
+        <span class="row-count" id="resultCount">1–30 of 35</span>
+      </div>
+
+      <div class="row-track" id="catalogGrid"></div>
+
+      <nav class="pager" id="paginationBar" aria-label="Catalog pages"></nav>
+    </main>
+
+    <!-- MOVIE WATCH / DETAIL VIEW -->
+    <main class="page-body" id="watchView" style="display:none;"></main>
+
+    <!-- FOOTER -->
+    <footer class="site-foot">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span class="brand-wordmark" style="font-size:1.05rem;">HiTLER<span>YT</span></span>
+        <span>© 2026 HiTLERYT. Watch movies in HD.</span>
+      </div>
+      <nav class="foot-links" aria-label="Legal">
+        <button data-legal="Privacy Policy">Privacy Policy</button>
+        <button data-legal="Terms of Use">Terms of Use</button>
+        <button data-legal="DMCA">DMCA</button>
+        <button data-legal="Disclaimer">Disclaimer</button>
+      </nav>
+      <a class="foot-tg" href="https://t.me/+q6fKQFNsm1llMzM1" target="_blank" rel="noopener noreferrer">
+        <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M21.94 4.66c.29-1.2-.43-1.67-1.22-1.37L3.1 10.09c-1.2.48-1.19 1.15-.22 1.45l4.52 1.41 10.46-6.6c.49-.3.94-.14.57.19L10.02 14.1l-.33 4.67c.48 0 .69-.22.96-.48l2.3-2.24 4.78 3.53c.88.49 1.51.24 1.73-.81L21.94 4.66z"/>
+        </svg>
+        <span>Join Telegram</span>
+      </a>
+    </footer>
+  </div>
+
+  <!-- ================= SERIES IMMERSIVE PLAYER OVERLAY ================= -->
+  <div class="series-overlay" id="seriesOverlay" aria-hidden="true">
+    <div class="series-stage" id="seriesStage">
+      <video id="seriesVideo" playsinline></video>
+
+      <div class="player-top-overlay">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button class="player-icon-btn" id="seriesBackBtn" title="Back to catalog">←</button>
+          <div>
+            <div id="seriesTopTitle" style="font-weight:700;font-size:1rem;">Series Title</div>
+            <div id="seriesTopSub" style="font-size:0.78rem;color:var(--muted);">S01E01</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <button class="ctrl-pill is-accent" id="seriesDrawerTopBtn">Episodes</button>
+          <button class="player-icon-btn" id="seriesShareBtn" title="Copy link">↗</button>
+        </div>
+      </div>
+
+      <button class="player-center-play" id="seriesCenterPlay" aria-label="Play / Pause">
+        <span class="player-center-circle">
+          <svg width="26" height="26" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
+        </span>
+      </button>
+
+      <div class="player-controls">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <div style="display:flex;gap:8px;">
+            <button class="ctrl-pill" id="seriesPrevEpBtn">Prev</button>
+            <button class="ctrl-pill" id="seriesNextEpBtn">Next</button>
+          </div>
+          <button class="ctrl-pill is-accent" id="autoSkipBtn">Auto skip: ON</button>
+        </div>
+
+        <div class="scrub-bar" id="seriesScrubBar">
+          <div class="scrub-fill" id="seriesScrubFill"></div>
+        </div>
+
+        <div class="controls-row">
+          <div class="controls-left">
+            <button id="seriesPlayBtn" class="ctrl-pill">Play</button>
+            <button id="seriesMuteBtn" class="ctrl-pill">Mute</button>
+            <span id="seriesTimeTxt" style="font-variant-numeric:tabular-nums;">0:00 · 36:43</span>
+          </div>
+          <div class="controls-right">
+            <button id="seriesFitBtn" class="ctrl-pill">Screen: Fit</button>
+            <button id="seriesSpeedBtn" class="ctrl-pill">1×</button>
+            <button id="seriesDrawerBtn" class="ctrl-pill is-accent">Episodes</button>
+            <button id="seriesAudioBtn" class="ctrl-pill is-accent">HIN 5.1</button>
+            <button id="seriesSubBtn" class="ctrl-pill is-accent">ENG</button>
+            <button id="seriesQualityBtn" class="ctrl-pill">Auto · 1080p</button>
+            <button id="seriesFsBtn" class="ctrl-pill">⛶</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="series-drawer" id="seriesDrawer">
+      <div class="drawer-head">
+        <div class="drawer-tabs">
+          <button class="drawer-tab is-active" data-dtab="episodes">EPISODES</button>
+          <button class="drawer-tab" data-dtab="seasons">SEASONS</button>
+        </div>
+        <button class="player-icon-btn" id="seriesDrawerCloseBtn" aria-label="Close drawer">✕</button>
+      </div>
+      <div class="drawer-seasons" id="drawerSeasons"></div>
+      <div id="drawerSeasonSummary" style="padding:10px 18px 2px;font-size:0.78rem;color:var(--muted);"></div>
+      <div class="drawer-episodes" id="drawerEpisodes"></div>
+    </aside>
+  </div>
+
+  <!-- ================= MODAL (TRAILER / LEGAL INFO) ================= -->
+  <div class="modal-backdrop" id="appModal" aria-hidden="true">
+    <div class="modal-box">
+      <div style="padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;">
+        <strong id="modalTitle">Info</strong>
+        <button class="player-icon-btn" id="modalCloseBtn" style="width:32px;height:32px;">✕</button>
+      </div>
+      <div id="modalBody" style="padding:18px;"></div>
+    </div>
+  </div>
+</body>
+</html>
